@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lishstick</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-feather"></i>
+                </div>
+                Lishstick
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#trading">Trading</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <button class="btn btn-outline" onclick="showModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="showModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Trade Crypto with Confidence</h1>
+            <p>Experience the future of decentralized finance with CryptoVerse Token (CVT). Built on cutting-edge blockchain technology.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showModal('register')">Start Trading</button>
+                <button class="btn btn-outline" onclick="connectWallet()">Connect Wallet</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Stats -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>$2.45</h3>
+            <p>Current Price</p>
+        </div>
+        <div class="stat-card">
+            <h3>+24.5%</h3>
+            <p>24h Change</p>
+        </div>
+        <div class="stat-card">
+            <h3>$125M</h3>
+            <p>Market Cap</p>
+        </div>
+        <div class="stat-card">
+            <h3>$45M</h3>
+            <p>24h Volume</p>
+        </div>
+    </div>
+
+    <!-- Trading Section -->
+    <section class="trading" id="trading">
+        <h2 class="section-title">Live Trading</h2>
+        <div class="trading-container">
+            <div class="chart-container">
+                <h3>CVT/USDT Chart</h3>
+                <div class="chart-placeholder">
+                    <div class="chart-line"></div>
+                    <p style="z-index: 1;">Real-time chart coming soon...</p>
+                </div>
+            </div>
+            <div class="trade-panel">
+                <h3>Quick Trade</h3>
+                <div class="trade-form">
+                    <label>From</label>
+                    <select>
+                        <option>USDT</option>
+                        <option>BTC</option>
+                        <option>ETH</option>
+                    </select>
+                    <input type="number" placeholder="Amount" id="tradeAmount">
+                    <label>To</label>
+                    <select>
+                        <option>CVT</option>
+                    </select>
+                    <input type="number" placeholder="You will receive" readonly id="receiveAmount">
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="executeTrade()">Buy CVT</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose CryptoVerse?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Trading</h3>
+                <p>Bank-level security with multi-signature wallets and cold storage protection.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Execute trades in milliseconds with our optimized blockchain infrastructure.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Low Fees</h3>
+                <p>Trade with minimal fees - only 0.1% per transaction. No hidden charges.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Web3 Native</h3>
+                <p>Connect with MetaMask, WalletConnect, and other popular Web3 wallets.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Advanced Analytics</h3>
+                <p>Real-time charts, indicators, and trading signals to maximize profits.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Staking Rewards</h3>
+                <p>Earn passive income with up to 12% APY by staking your CVT tokens.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideModal('login')">×</button>
+            <h2>Welcome Back</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="hideModal('register')">×</button>
+            <h2>Create Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="./main.js"></script>
+</body>
+
+</html>
